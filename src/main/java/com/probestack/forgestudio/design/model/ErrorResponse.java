@@ -16,7 +16,7 @@ import jakarta.annotation.Generated;
 /**
  * ErrorResponse
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T02:42:47.922632624Z[GMT]")public class ErrorResponse {
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T13:21:52.855244747Z[GMT]")public class ErrorResponse {
 
   private Integer status;
 

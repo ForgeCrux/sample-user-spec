@@ -17,7 +17,7 @@ import jakarta.annotation.Generated;
 /**
  * User
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T02:42:47.922632624Z[GMT]")public class User {
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T13:21:52.855244747Z[GMT]")public class User {
 
   private UUID id;
 

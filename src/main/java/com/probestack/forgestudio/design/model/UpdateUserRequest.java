@@ -14,7 +14,7 @@ import jakarta.annotation.Generated;
 /**
  * UpdateUserRequest
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T02:42:47.922632624Z[GMT]")public class UpdateUserRequest {
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T13:21:52.855244747Z[GMT]")public class UpdateUserRequest {
 
   private String name;
 

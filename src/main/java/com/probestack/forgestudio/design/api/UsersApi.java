@@ -32,7 +32,7 @@ import java.util.List;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T02:42:47.922632624Z[GMT]")@Validated
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T13:21:52.855244747Z[GMT]")@Validated
 @Tag(name = "Users", description = "Create, read, update, and delete users.")
 public interface UsersApi {
 
