@@ -1,0 +1,17 @@
+.openapi-generator-ignore
+README.md
+pom.xml
+src/main/java/com/probestack/forgestudio/design/OpenApiGeneratorApplication.java
+src/main/java/com/probestack/forgestudio/design/RFC3339DateFormat.java
+src/main/java/com/probestack/forgestudio/design/api/ApiUtil.java
+src/main/java/com/probestack/forgestudio/design/api/UsersApi.java
+src/main/java/com/probestack/forgestudio/design/api/UsersApiController.java
+src/main/java/com/probestack/forgestudio/design/config/HomeController.java
+src/main/java/com/probestack/forgestudio/design/config/SpringDocConfiguration.java
+src/main/java/com/probestack/forgestudio/design/model/CreateUserRequest.java
+src/main/java/com/probestack/forgestudio/design/model/ErrorResponse.java
+src/main/java/com/probestack/forgestudio/design/model/UpdateUserRequest.java
+src/main/java/com/probestack/forgestudio/design/model/User.java
+src/main/resources/application.properties
+src/main/resources/openapi.yaml
+src/test/java/com/probestack/forgestudio/design/OpenApiGeneratorApplicationTests.java

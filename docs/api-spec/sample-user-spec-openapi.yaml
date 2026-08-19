@@ -1,0 +1,435 @@
+openapi: 3.0.3
+info:
+  contact:
+    email: dev@probestack.io
+    name: Developer Team
+  description: "A basic CRUD microservice to manage users. \nFollow the flow: Create\
+    \ -> Get -> Update -> Delete.\n"
+  title: Sample User Spec
+  version: 1.0.0
+  x-proxy-config:
+    upstream-url: https://user-service.probestack.io
+    service-name: user-gateway
+    rate-limit: 100/minute
+    cors-enabled: true
+servers:
+- description: Production
+  url: https://gateway.probestack.io/users/v1
+- description: Local Development
+  url: http://localhost:8000/users/v1
+security:
+- ApiKeyAuth: []
+tags:
+- description: "Create, read, update, and delete users."
+  name: Users
+paths:
+  /users:
+    get:
+      description: |
+        **Step 2 (Optional):** Saare users ki list dekhne ke liye. Agar abhi koi user nahi banaya, toh empty array `[]` milega.
+      operationId: getAllUsers
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+              - id: 550e8400-e29b-41d4-a716-446655440000
+                name: Rahul Sharma
+                email: rahul@example.com
+                role: admin
+                createdAt: 2026-08-19T10:00:00Z
+              schema:
+                items:
+                  $ref: "#/components/schemas/User"
+                type: array
+          description: List of all users
+        "401":
+          content:
+            application/json:
+              example:
+                status: 401
+                errorCode: UNAUTHORIZED
+                message: Invalid API Key
+                timestamp: 2026-08-19T10:00:00Z
+                path: /users
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Missing or invalid API Key
+      summary: Get all users
+      tags:
+      - Users
+      x-proxy-route:
+        methods:
+        - GET
+        plugins:
+        - name: cors
+        - name: proxy-cache
+          config:
+            cache_ttl: 30
+      x-accepts: application/json
+      x-tags:
+      - tag: Users
+    post:
+      description: |
+        **Step 1:** Pehle yahan ek user banayein. Response mein ek unique `id` milega.
+      operationId: createUser
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Rahul Sharma
+              email: rahul@example.com
+              role: admin
+            schema:
+              $ref: "#/components/schemas/CreateUserRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              example:
+                id: 550e8400-e29b-41d4-a716-446655440000
+                name: Rahul Sharma
+                email: rahul@example.com
+                role: admin
+                createdAt: 2026-08-19T10:00:00Z
+              schema:
+                $ref: "#/components/schemas/User"
+          description: User created successfully
+        "400":
+          content:
+            application/json:
+              example:
+                status: 400
+                errorCode: VALIDATION_ERROR
+                message: Invalid email format
+                timestamp: 2026-08-19T10:00:00Z
+                path: /users
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Invalid input (e.g., email format wrong)"
+        "401":
+          content:
+            application/json:
+              example:
+                status: 401
+                errorCode: UNAUTHORIZED
+                message: Invalid API Key
+                timestamp: 2026-08-19T10:00:00Z
+                path: /users
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Missing or invalid API Key
+      summary: Create a new user
+      tags:
+      - Users
+      x-proxy-route:
+        methods:
+        - POST
+        plugins:
+        - name: cors
+        - name: rate-limiting
+          config:
+            minute: 50
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Users
+  /users/{userId}:
+    delete:
+      operationId: deleteUser
+      parameters:
+      - explode: false
+        in: path
+        name: userId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: User deleted successfully (No content)
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: User with given ID not found
+        "401":
+          content:
+            application/json:
+              example:
+                status: 401
+                errorCode: UNAUTHORIZED
+                message: Invalid API Key
+                timestamp: 2026-08-19T10:00:00Z
+                path: /users
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Missing or invalid API Key
+      summary: Delete a user
+      tags:
+      - Users
+      x-proxy-route:
+        methods:
+        - DELETE
+        plugins:
+        - name: cors
+      x-accepts: application/json
+      x-tags:
+      - tag: Users
+    get:
+      description: "**Step 3:** `POST /users` se jo `id` mili thi, usko yahan daalein.\
+        \ \nAgar aapne user banaya nahi hai aur seedha yeh call karte hain, toh **404\
+        \ Not Found** aayega.\n"
+      operationId: getUserById
+      parameters:
+      - description: The unique ID of the user (returned in POST response).
+        example: 550e8400-e29b-41d4-a716-446655440000
+        explode: false
+        in: path
+        name: userId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                id: 550e8400-e29b-41d4-a716-446655440000
+                name: Rahul Sharma
+                email: rahul@example.com
+                role: admin
+                createdAt: 2026-08-19T10:00:00Z
+              schema:
+                $ref: "#/components/schemas/User"
+          description: User found
+        "401":
+          content:
+            application/json:
+              example:
+                status: 401
+                errorCode: UNAUTHORIZED
+                message: Invalid API Key
+                timestamp: 2026-08-19T10:00:00Z
+                path: /users
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Missing or invalid API Key
+        "404":
+          content:
+            application/json:
+              example:
+                status: 404
+                errorCode: USER_NOT_FOUND
+                message: User with ID 550e8400-e29b-41d4-a716-446655440000 does not
+                  exist.
+                timestamp: 2026-08-19T10:05:00Z
+                path: /users/550e8400-e29b-41d4-a716-446655440000
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: User not found (tab tak aapne user banaya nahi hai)
+      summary: Get a single user by ID
+      tags:
+      - Users
+      x-proxy-route:
+        methods:
+        - GET
+        plugins:
+        - name: cors
+        - name: proxy-cache
+          config:
+            cache_ttl: 5
+      x-accepts: application/json
+      x-tags:
+      - tag: Users
+    put:
+      operationId: updateUser
+      parameters:
+      - explode: false
+        in: path
+        name: userId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Rahul Kumar
+              email: rahul.k@example.com
+              role: editor
+            schema:
+              $ref: "#/components/schemas/UpdateUserRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+          description: User updated
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: User with given ID not found
+        "401":
+          content:
+            application/json:
+              example:
+                status: 401
+                errorCode: UNAUTHORIZED
+                message: Invalid API Key
+                timestamp: 2026-08-19T10:00:00Z
+                path: /users
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Missing or invalid API Key
+      summary: Update an existing user
+      tags:
+      - Users
+      x-proxy-route:
+        methods:
+        - PUT
+        plugins:
+        - name: cors
+        - name: rate-limiting
+          config:
+            minute: 30
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Users
+components:
+  responses:
+    BadRequest:
+      content:
+        application/json:
+          example:
+            status: 400
+            errorCode: VALIDATION_ERROR
+            message: Invalid email format
+            timestamp: 2026-08-19T10:00:00Z
+            path: /users
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+      description: "Invalid input (e.g., email format wrong)"
+    Unauthorized:
+      content:
+        application/json:
+          example:
+            status: 401
+            errorCode: UNAUTHORIZED
+            message: Invalid API Key
+            timestamp: 2026-08-19T10:00:00Z
+            path: /users
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+      description: Missing or invalid API Key
+    NotFound:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+      description: User with given ID not found
+  schemas:
+    CreateUserRequest:
+      example:
+        role: viewer
+        name: Rahul Sharma
+        email: rahul@example.com
+      properties:
+        name:
+          description: Full name of the user
+          example: Rahul Sharma
+          type: string
+        email:
+          description: Valid email address
+          example: rahul@example.com
+          format: email
+          type: string
+        role:
+          default: viewer
+          description: User role
+          enum:
+          - admin
+          - editor
+          - viewer
+          type: string
+      required:
+      - email
+      - name
+      type: object
+    UpdateUserRequest:
+      example:
+        role: admin
+        name: name
+        email: email
+      properties:
+        name:
+          type: string
+        email:
+          format: email
+          type: string
+        role:
+          enum:
+          - admin
+          - editor
+          - viewer
+          type: string
+      type: object
+    User:
+      example:
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        role: role
+        name: name
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        email: email
+      properties:
+        id:
+          description: Auto-generated unique ID
+          format: uuid
+          type: string
+        name:
+          type: string
+        email:
+          format: email
+          type: string
+        role:
+          type: string
+        createdAt:
+          description: Timestamp of user creation
+          format: date-time
+          type: string
+      type: object
+    ErrorResponse:
+      properties:
+        status:
+          type: integer
+        errorCode:
+          type: string
+        message:
+          type: string
+        timestamp:
+          format: date-time
+          type: string
+        path:
+          type: string
+      required:
+      - message
+      - status
+      type: object
+  securitySchemes:
+    ApiKeyAuth:
+      description: Use any dummy key like 'test-key' for local testing.
+      in: header
+      name: X-API-Key
+      type: apiKey
