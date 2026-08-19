@@ -1,6 +1,6 @@
 {
   "info" : {
-    "_postman_id" : "aa9807b6-1ce6-4324-b4c2-bae8f6082d3e",
+    "_postman_id" : "48a44684-d05c-4335-90df-b752b9551a61",
     "name" : "Sample User Spec",
     "description" : "Generated Postman collection for sample-user-spec",
     "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -47,40 +47,6 @@
           "raw" : "{{baseUrl}}/actuator/health",
           "host" : [ "{{baseUrl}}" ],
           "path" : [ "actuator", "health" ]
-        }
-      }
-    }, {
-      "name" : "Liveness",
-      "request" : {
-        "auth" : {
-          "type" : "noauth"
-        },
-        "method" : "GET",
-        "header" : [ {
-          "key" : "Accept",
-          "value" : "application/json"
-        } ],
-        "url" : {
-          "raw" : "{{baseUrl}}/actuator/health/liveness",
-          "host" : [ "{{baseUrl}}" ],
-          "path" : [ "actuator", "health", "liveness" ]
-        }
-      }
-    }, {
-      "name" : "Readiness",
-      "request" : {
-        "auth" : {
-          "type" : "noauth"
-        },
-        "method" : "GET",
-        "header" : [ {
-          "key" : "Accept",
-          "value" : "application/json"
-        } ],
-        "url" : {
-          "raw" : "{{baseUrl}}/actuator/health/readiness",
-          "host" : [ "{{baseUrl}}" ],
-          "path" : [ "actuator", "health", "readiness" ]
         }
       }
     } ]

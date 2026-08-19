@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
 import com.probestack.forgestudio.design.service.UsersService;
 import com.probestack.forgestudio.design.validation.GeneratedRequestValidator;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T02:42:47.922632624Z[GMT]")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-08-19T13:21:52.855244747Z[GMT]")
 @Controller
 @RequestMapping("${openapi.sampleUserSpec.base-path:/users/v1}")
 public class UsersApiController implements UsersApi {
